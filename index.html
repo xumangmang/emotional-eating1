@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三步打破情绪暴食循环 | 重获真正的掌控感</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #8B5CF6;
+      --primary-light: #A78BFA;
+      --primary-dark: #7C3AED;
+      --secondary: #C4B5FD;
+      --accent: #059669;
+      --accent-light: #34D399;
+      --bg: #FAF5FF;
+      --bg-card: #FFFFFF;
+      --text: #4C1D95;
+      --text-secondary: #6B7280;
+      --text-muted: #9CA3AF;
+      --border: #EDE9FE;
+      --shadow: 0 4px 20px rgba(139, 92, 246, 0.1);
+      --shadow-hover: 0 8px 30px rgba(139, 92, 246, 0.2);
+      --radius: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background: linear-gradient(180deg, #FAF5FF 0%, #F3E8FF 50%, #EDE9FE 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.8;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 48px 24px 40px;
+      background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+      border-radius: 0 0 32px 32px;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(180deg); }
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 12px;
+      position: relative;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: rgba(255,255,255,0.9);
+      font-weight: 500;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .hero-tagline {
+      font-size: 14px;
+      color: rgba(255,255,255,0.75);
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      padding: 8px 20px;
+      border-radius: 24px;
+      position: relative;
+    }
+
+    /* Section Styles */
+    .section {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .section:nth-child(2) { animation-delay: 0.1s; }
+    .section:nth-child(3) { animation-delay: 0.2s; }
+    .section:nth-child(4) { animation-delay: 0.3s; }
+    .section:nth-child(5) { animation-delay: 0.4s; }
+    .section:nth-child(6) { animation-delay: 0.5s; }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--border);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* Pain Points */
+    .pain-list {
+      list-style: none;
+    }
+
+    .pain-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      border-left: 4px solid #F59E0B;
+    }
+
+    .pain-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .pain-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .pain-text {
+      font-size: 15px;
+      color: #92400E;
+    }
+
+    .pain-highlight {
+      font-weight: 600;
+      color: #B45309;
+    }
+
+    /* Realization */
+    .realization {
+      text-align: center;
+      padding: 24px;
+      background: linear-gradient(135deg, #EDE9FE 0%, #C4B5FD 100%);
+      border-radius: var(--radius);
+      border: 2px solid var(--primary);
+    }
+
+    .realization-text {
+      font-size: 17px;
+      color: var(--text);
+      line-height: 1.9;
+    }
+
+    .realization-highlight {
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: linear-gradient(120deg, transparent 0%, transparent 50%, rgba(139, 92, 246, 0.1) 50%, transparent 100%);
+      padding: 2px 4px;
+    }
+
+    /* Solution */
+    .solution-card {
+      text-align: center;
+      padding: 32px 24px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-radius: var(--radius);
+      color: white;
+    }
+
+    .solution-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .solution-desc {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    .solution-promise {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 12px 24px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .solution-promise strong {
+      color: #FCD34D;
+    }
+
+    /* Benefits */
+    .benefits-list {
+      list-style: none;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .benefit-item:last-child {
+      border-bottom: none;
+    }
+
+    .benefit-check {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .benefit-text {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .benefit-text strong {
+      color: var(--primary-dark);
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, #1F2937 0%, #374151 100%);
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .cta-price {
+      margin-bottom: 8px;
+    }
+
+    .cta-price-current {
+      font-size: 36px;
+      font-weight: 700;
+      color: #FCD34D;
+    }
+
+    .cta-price-original {
+      font-size: 16px;
+      color: rgba(255,255,255,0.6);
+      text-decoration: line-through;
+      margin-left: 8px;
+    }
+
+    .cta-limited {
+      font-size: 14px;
+      color: #F87171;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(135deg, #FCD34D 0%, #F59E0B 100%);
+      color: #92400E;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 16px 40px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+      transition: all 0.3s ease;
+      margin-bottom: 20px;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+    }
+
+    .cta-wechat {
+      font-size: 16px;
+      color: rgba(255,255,255,0.8);
+      padding: 12px 20px;
+      background: rgba(255,255,255,0.1);
+      border-radius: var(--radius-sm);
+      display: inline-block;
+    }
+
+    .cta-wechat span {
+      color: #FCD34D;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .footer-msg {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Decorative Elements */
+    .decoration {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.3;
+      z-index: -1;
+    }
+
+    .decoration-1 {
+      top: -100px;
+      left: -100px;
+      background: var(--primary);
+    }
+
+    .decoration-2 {
+      bottom: -150px;
+      right: -100px;
+      background: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="decoration decoration-1"></div>
+  <div class="decoration decoration-2"></div>
+
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <h1 class="hero-title">三步打破情绪暴食循环</h1>
+      <p class="hero-subtitle">重获真正的掌控感</p>
+      <span class="hero-tagline">——专为反复破戒、总是自责的情绪暴食女性设计</span>
+    </header>
+
+    <!-- Pain Points -->
+    <section class="section">
+      <span class="section-label">💭 你是否也有这样的经历？</span>
+      <ul class="pain-list">
+        <li class="pain-item">
+          <span class="pain-icon">🌙</span>
+          <span class="pain-text">晚上总是控制不住吃零食，白天又<span class="pain-highlight">懊悔自责</span>；</span>
+        </li>
+        <li class="pain-item">
+          <span class="pain-icon">📊</span>
+          <span class="pain-text">明明很努力打卡减脂，却总是<span class="pain-highlight">反弹</span>，陷入<span class="pain-highlight">"失败—自责—再失败"</span>的怪圈。</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Realization -->
+    <section class="section">
+      <span class="section-label">✨ 认知觉醒</span>
+      <div class="realization">
+        <p class="realization-text">
+          其实，你不是意志力不够强，只是还没找到困住你的那个<span class="realization-highlight">「情绪盲点」</span>。
+        </p>
+      </div>
+    </section>
+
+    <!-- Solution -->
+    <section class="section">
+      <span class="section-label">🎯 解决方案</span>
+      <div class="solution-card">
+        <h2 class="solution-title">暴食觉察力启动营</h2>
+        <p class="solution-desc">用科学的三步觉察法，带你识别「吃」背后的情绪动机，帮你打破反复破戒的循环，真正拥有自律和掌控感。</p>
+        <p class="solution-promise">我承诺：陪你一起看见真正的原因，让改变<span>第一次真正发生</span>。</p>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="section">
+      <span class="section-label">🎁 你将获得</span>
+      <ul class="benefits-list">
+        <li class="benefit-item">
+          <span class="benefit-check">✓</span>
+          <span class="benefit-text"><strong>精准识别暴食背后的情绪盲点</strong>，不再被旧习惯牵着走</span>
+        </li>
+        <li class="benefit-item">
+          <span class="benefit-check">✓</span>
+          <span class="benefit-text"><strong>掌握觉察式减脂三部曲的第一步</strong>，让改变变得轻松可持续</span>
+        </li>
+        <li class="benefit-item">
+          <span class="benefit-check">✓</span>
+          <span class="benefit-text"><strong>摆脱反复破戒和自责的循环</strong>，每天都能安心面对自己</span>
+        </li>
+        <li class="benefit-item">
+          <span class="benefit-check">✓</span>
+          <span class="benefit-text"><strong>制定专属行动方案</strong>，让饮食、运动和情绪管理形成正向闭环</span>
+        </li>
+        <li class="benefit-item">
+          <span class="benefit-check">✓</span>
+          <span class="benefit-text"><strong>获得一对一教练深度陪伴</strong>，及时复盘调整，持续成长不再孤单</span>
+        </li>
+        <li class="benefit-item">
+          <span class="benefit-check">✓</span>
+          <span class="benefit-text"><strong>重获自信和掌控感</strong>，享受健康、自在的生活状态</span>
+        </li>
+        <li class="benefit-item">
+          <span class="benefit-check">✓</span>
+          <span class="benefit-text"><strong>每一次选择都更清晰有力量</strong>，自律不再是痛苦的坚持</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="cta-price">
+        <span class="cta-price-current">现价仅599元</span>
+        <span class="cta-price-original">原价3000元</span>
+      </div>
+      <p class="cta-limited">限时特惠，名额有限！</p>
+      <a href="javascript:void(0)" class="cta-button" onclick="alert('请添加微信：hixumangmang 预约体验')">
+        点击预约免费15分钟暴食觉察力诊断通话
+      </a>
+      <p class="cta-wechat">微信添加：<span>hixumangmang</span></p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="footer-msg">让下一个成功走出暴食循环的人，就是你！</p>
+    </footer>
+  </div>
+</body>
+</html>
